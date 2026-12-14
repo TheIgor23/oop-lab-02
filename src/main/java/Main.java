@@ -3,6 +3,7 @@ import java.util.Map;
 
 public class Main {
 
+
     public static void main(String[] args) {
         Map<Class<?>, Object> DEF_ARGS = Map.of(
                 int.class, 72,
@@ -29,19 +30,17 @@ public class Main {
 
             Class<?>[] argsTypes = method.getParameterTypes();
 
-            Object[] argsVal = new Object[argsTypes.length];
-            for (int i = 0; i < argsTypes.length; i++) {
-                argsVal[i] = DEF_ARGS.get(argsTypes[i]);
-            }
+            ArgGenerator argGenerator = new ArgGenerator();
 
-            System.out.println("\nMethod call: " + method.getName());
             try {
+                Object[] argsVal = argGenerator.getArgs(argsTypes);
 
+                System.out.println("\nMethod call: " + method.getName());
                 for (int i = 0; i < count; i++) {
                     method.invoke(worker, argsVal);
                 }
             } catch (ReflectiveOperationException e) {
-                System.err.println("Error while calling" + " - " + e.getMessage());
+                System.err.println("Error: " + " - " + e.getMessage());
             }
         }
     }
