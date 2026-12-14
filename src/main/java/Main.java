@@ -5,14 +5,6 @@ public class Main {
 
 
     public static void main(String[] args) {
-        Map<Class<?>, Object> DEF_ARGS = Map.of(
-                int.class, 72,
-                char.class, 'm',
-                long.class, 5025L,
-                double.class, 9.1,
-                boolean.class, true,
-                String.class, "string");
-
         Worker worker = new Worker();
         Class<?> clazz = worker.getClass();
         Method[] methods = clazz.getDeclaredMethods();
@@ -27,9 +19,7 @@ public class Main {
             method.setAccessible(true);
 
             int count = annotation.count();
-
             Class<?>[] argsTypes = method.getParameterTypes();
-
             ArgGenerator argGenerator = new ArgGenerator();
 
             try {
